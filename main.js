@@ -6,6 +6,29 @@ searchInput.addEventListener("input", () => {
   searchInput.setCustomValidity("");
 });
 
+const bg = new Image();
+
+const width = window.innerWidth;
+
+if (width >= 601 && width <= 1024) {
+  bg.src = "assets/tablethome.png";
+} else if (width >= 341 && width <= 600) {
+  bg.src = "assets/phonehome.png";
+} else {
+  bg.src = "assets/cinema.png";
+}
+
+function finishLoading() {
+  document.body.classList.remove("loading");
+  document.getElementById("preloader")?.remove();
+}
+
+bg.onload = finishLoading;
+bg.onerror = finishLoading;
+
+bg.onload = finishLoading;
+bg.onerror = finishLoading;
+
 async function goToResults() {
   const query = searchInput.value.trim();
 
