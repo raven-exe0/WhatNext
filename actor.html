@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link rel="stylesheet" href="actor.css" />
+
+    <title>Actor | WhatNext</title>
+  </head>
+
+  <body>
+    <header>
+      <h1>
+        <span class="gif-container">
+          <img src="assets/camera.gif" class="camera" />
+        </span>
+        <span style="margin-top: 19px">WhatNext</span>
+      </h1>
+
+      <nav class="navbar">
+        <div class="nav-arrows">
+          <button id="backBtn">⇦</button>
+          <button id="forwardBtn">⇨</button>
+        </div>
+        <a href="index.html">Home</a>
+        <a href="movies.html">Movies</a>
+        <a href="shows.html">TV shows</a>
+        <a href="categories.html">Categories</a>
+        <a href="favorites.html">Favorites</a>
+        <a href="about.html">About us</a>
+      </nav>
+    </header>
+
+    <main>
+ 
+      <div class="actorcard">
+      <section class="actor-hero">
+        <img id="actorImage" src="" alt="" />
+
+        <div class="actor-info">
+          <h1 id="actorName">Loading...</h1>
+          <p>
+            <strong id="known">Also known as: </strong>
+            <span id="actorknown"></span>
+          </p>
+          <p id="actorBiography"></p>
+
+          <p>
+            <strong>Birthday : </strong>
+            <span id="actorBirthday"></span>
+          </p>
+
+          <p>
+            <strong>Place of birth : </strong>
+            <span id="actorBirthplace"></span>
+          </p>
+        </div>
+      </section>
+      </div>
+
+
+      <section class="filmography">
+        <h2>Movies & TV Shows</h2>
+
+        <div class="movies-grid" id="moviesGrid">
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="actor.js"></script>
+  </body>
+</html>

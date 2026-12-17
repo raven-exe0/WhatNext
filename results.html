@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta charset="UTF-8" name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link rel="stylesheet" href="results.css">
+    <title>Document</title>
+</head>
+
+<body>
+    <header>
+        <h1>
+            <span class="gif-container">
+                <img src="assets/camera.gif" class="camera">
+            </span>
+            <span style="margin-top: 19px;">WhatNext</span>
+        </h1>
+
+
+        <nav class="navbar">
+            <div class="nav-arrows">
+                <button id="backBtn">⇦</button>
+                <button id="forwardBtn">⇨</button>
+            </div>
+            <a href="index.html">Home</a>
+            <a href="movies.html">Movies</a>
+            <a href="shows.html">TV shows</a>
+            <a href="categories.html">Categories</a>
+            <a href="favorites.html">Favorites</a>
+            <a href="about.html">About us</a>
+        </nav>
+    </header>
+
+
+    <main class="movies-page">
+
+
+ 
+        <section class="movie-section">
+
+            <div class="section-header">
+                <p>🔍︎ Search results of:</p>
+                <h2 id="searchQuery"></h2>
+                <div class="search-form">
+                    <input type="text" class="searchInput" placeholder="🔍︎ Search " required>
+                    <div class="loader-spinner"></div>
+                    <button class="searchbtn">➜</button>
+                </div>
+
+
+
+            </div>
+
+            <div class="results-grid" id="resultsGrid"></div>
+        </section>
+    </main>
+    <script type="module" src="results.js"></script>
+</body>
+
+</html>

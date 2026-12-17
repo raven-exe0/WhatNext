@@ -1,0 +1,1676 @@
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  color: white;
+}
+
+body {
+  background-color: rgb(39, 1, 1);
+  color: white;
+  overflow-x: hidden;
+  position: relative;
+ 
+}
+
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: url("assets/wallpaper-3-smoky.webp") center / cover no-repeat;
+  pointer-events: none;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  box-sizing: border-box;
+  z-index: 1000;
+}
+.gif-container {
+  display: flex;
+  align-items: center;
+}
+.camera {
+  width: 60px;
+  margin-top: 0px;
+}
+header h1 {
+  position: relative;
+  margin-top: 0px;
+  margin-left: 15px;
+  font-size: 30px;
+  display: flex;
+  align-items: center;
+  font-family:
+    "Trebuchet MS", "Lucida Sans Unicode", "Lucida Grande", "Lucida Sans",
+    Arial, sans-serif;
+
+  background: linear-gradient(
+    90deg,
+    rgb(253, 55, 55) 0%,
+    #ff0505 50%,
+    rgb(255, 0, 0) 60%,
+    rgb(251, 240, 240) 100%
+  );
+  z-index: 100;
+  background-size: 250% 100%;
+  background-position: 200% 0;
+
+  -webkit-background-clip: text;
+  background-clip: text;
+
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+
+  animation: shimmerText 2s linear infinite;
+}
+header::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 110px;
+  z-index: -1;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.9) 0%,
+    rgba(0, 0, 0, 0.55) 55%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  pointer-events: none;
+}
+@keyframes shimmerText {
+  from {
+    background-position: 200% 0;
+  }
+
+  to {
+    background-position: -100% 0;
+  }
+}
+
+.navbar {
+  display: flex;
+  gap: 10px;
+  width: fit-content;
+  margin-left: auto;
+  margin-right: 10px;
+  padding: 10px;
+  border-radius: 10px;
+  box-shadow:
+    1px 1px 3px red,
+    -1px -1px 3px red;
+  background: rgba(121, 11, 3, 0.166);
+  backdrop-filter: blur(25px);
+}
+.nav-arrows {
+  display: flex;
+  gap: 10px;
+  margin-left: 10px;
+  margin-right: 10px;
+}
+
+.nav-arrows button {
+  width: 35px;
+  height: 35px;
+
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 50%;
+
+  background: rgba(0, 0, 0, 0.45);
+  color: white;
+
+  font-size: 18px;
+  cursor: pointer;
+
+  backdrop-filter: blur(10px);
+
+  transition: 0.25s ease;
+}
+.nav-arrows button:hover {
+  background: #e50914;
+}
+.navbar a {
+  color: white;
+  text-decoration: none;
+  font-size: 16px;
+  padding: 6px;
+  border-radius: 10px;
+  margin-top: 3px;
+  transition: all ease-in-out 0.3s;
+}
+nav a.active {
+  -webkit-text-stroke: 1px red;
+}
+
+.navbar a:hover {
+  transform: translateY(-3px);
+  color: red;
+  width: fit-content;
+}
+main {
+  width: 100%;
+  max-width: 1400px;
+
+  padding: 60px 0;
+}
+.actorcard{
+  margin-left:90px;
+}
+.actor-hero {
+  display: flex;
+  gap: 45px;
+  margin-top: 35px;
+  
+  padding: 35px;
+
+  background: rgba(10, 10, 10, 0.82);
+
+  border: 3px solid rgba(255, 0, 0, 0.25);
+  border-radius: 18px;
+
+  box-shadow:
+    0 15px 50px rgba(0, 0, 0, 0.7),
+    0 0 30px rgba(255, 0, 0, 0.08);
+}
+
+#actorImage {
+  width: 280px;
+  height: 420px;
+
+  object-fit: cover;
+
+  border-radius: 12px;
+
+  background: #111;
+
+  box-shadow:
+    0 10px 35px rgba(163, 29, 29, 0.757),
+    0 0 20px rgba(182, 42, 42, 0.235);
+}
+
+.actor-info {
+  flex: 1;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  min-width: 0;
+}
+
+.actor-info h1 {
+  font-size: clamp(35px, 5vw, 75px);
+  font-family: arial;
+  margin-bottom: 25px;
+
+  color: white;
+
+  text-shadow: 0 0 10px rgba(255, 0, 0, 0.592);
+}
+#known {
+  font-size: 25px;
+  font-family: arial;
+}
+#actorknown {
+  font-family: arial;
+  font-size: 22px;
+  color: antiquewhite;
+}
+#actorBiography {
+  max-width: 800px;
+
+  line-height: 1.8;
+  font-family: arial;
+
+  font-size: 16px;
+
+  color: rgba(255, 255, 255, 0.862);
+
+  margin-bottom: 30px;
+}
+
+.actor-info p:not(#actorBiography) {
+  margin-top: 10px;
+  font-family: arial;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.actor-info strong {
+  color: white;
+  font-size: 17px;
+}
+
+.filmography {
+  margin-top: 70px;
+   margin-left: 35px;
+}
+
+.filmography h2 {
+  font-size: 34px;
+
+  margin-bottom: 30px;
+
+  border-left: 4px solid red;
+  padding-left: 15px;
+ 
+}
+
+.movies-grid {
+  display: grid;
+
+  grid-template-columns: repeat(5, 1fr);
+
+  gap: 25px;
+
+  justify-content: start;
+}
+
+.movie-card {
+  width: 260px;
+  height: 390px;
+
+  margin-top: 35px;
+
+  position: relative;
+  overflow: hidden;
+
+  border-radius: 14px;
+
+  background: #111;
+
+  box-shadow: 0 15px 40px rgba(123, 12, 12, 0.45);
+
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+
+  font-family: "DM Sans", sans-serif;
+}
+
+.movie-poster {
+  position: absolute;
+
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  transition: transform 0.5s ease;
+}
+
+.movie-card::after {
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.05) 35%,
+    rgba(0, 0, 0, 0.35) 55%,
+    rgba(0, 0, 0, 0.95) 100%
+  );
+
+  pointer-events: none;
+}
+
+.favorite-btn {
+  position: absolute;
+
+  top: 14px;
+  right: 14px;
+
+  z-index: 5;
+
+  width: 42px;
+  height: 42px;
+
+  border: 1px solid rgba(255, 255, 255, 0.25);
+
+  border-radius: 50%;
+
+  background: rgba(0, 0, 0, 0.45);
+
+  backdrop-filter: blur(8px);
+
+  color: white;
+
+  font-size: 23px;
+
+  line-height: 1;
+
+  cursor: pointer;
+
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.favorite-btn:hover {
+  background: #ff1638;
+
+  border-color: #ff1638;
+
+  transform: scale(1.1);
+}
+.favorite-btn.active {
+  color: rgb(255, 57, 57);
+  background-color: rgb(108, 0, 0);
+  font-size: 15px;
+ 
+}
+
+
+.movie-info {
+  position: absolute;
+
+  left: 18px;
+  right: 18px;
+  bottom: 18px;
+
+  z-index: 4;
+}
+
+.movie-meta {
+  display: flex;
+
+  align-items: flex-end;
+
+  justify-content: space-between;
+
+  gap: 12px;
+
+  margin-bottom: 10px;
+}
+
+.movie-name {
+  min-width: 0;
+}
+
+.movie-name h3 {
+  margin: 0;
+
+  color: white;
+
+  font-family: "Bebas Neue", sans-serif;
+
+  font-size: 23px;
+
+  font-weight: 400;
+
+  letter-spacing: 1px;
+
+  white-space: nowrap;
+
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+}
+
+.movie-name span {
+  color: rgba(255, 255, 255, 0.65);
+
+  font-size: 12px;
+
+  letter-spacing: 0.5px;
+}
+
+.movie-stats {
+  display: flex;
+
+  align-items: center;
+
+  white-space: nowrap;
+}
+
+.type {
+  padding: 4px 8px;
+
+  border-radius: 5px;
+
+  background: rgba(255, 255, 255, 0.12);
+
+  color: rgba(255, 255, 255, 0.85);
+
+  font-size: 11px;
+
+  text-transform: uppercase;
+}
+
+.actor-character {
+  margin: 0 0 14px;
+
+  font-size: 12px;
+
+  color: rgba(255, 255, 255, 0.55);
+
+  white-space: nowrap;
+
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+}
+
+.details-btn {
+  width: 100%;
+  height: 43px;
+
+  border: none;
+
+  border-radius: 8px;
+
+  background: transparent;
+
+  backdrop-filter: blur(20px);
+
+  box-shadow:
+    1px 1px 3px red,
+    -1px -1px 3px red;
+
+  color: white;
+
+  font-size: 13px;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 9px;
+
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    gap 0.25s ease;
+}
+
+.details-btn span {
+  font-size: 18px;
+
+  transition: transform 0.25s ease;
+}
+
+.details-btn:hover {
+  background: #ff1638;
+
+  color: white;
+
+  gap: 14px;
+}
+
+.details-btn:hover span {
+  transform: translateX(3px);
+}
+
+.movie-card:hover {
+  transform: translateY(-8px);
+
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.6),
+    0 0 25px rgba(255, 22, 56, 0.12);
+  cursor: pointer;
+}
+
+.movie-card:hover .movie-poster {
+  transform: scale(1.02);
+}
+
+@media (max-width: 340px) {
+
+     * {
+    -webkit-tap-highlight-color: transparent;
+}
+
+
+@media (hover: none) {
+
+  
+    .movie-card:hover {
+        transform: none;
+        box-shadow: none;
+    }
+
+    .movie-card:hover .movie-poster {
+        transform: none;
+    }
+
+
+    .favorite-btn,
+    .favorite-btn:hover,
+    .favorite-btn:active {
+        transform: none;
+        box-shadow: none;
+        filter: none;
+        transition: none;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .favorite-btn:not(.active),
+    .favorite-btn:not(.active):hover,
+    .favorite-btn:not(.active):active {
+        background: rgba(0, 0, 0, 0.45);
+        border-color: rgba(255, 255, 255, 0.25);
+        color: white;
+    }
+
+    .favorite-btn.active,
+    .favorite-btn.active:hover,
+    .favorite-btn.active:active {
+        background: #ff1638;
+        border-color: #ff1638;
+        color: white;
+    }
+
+    .navbar a,
+    .navbar a:hover,
+    .navbar a:active,
+    .navbar a:focus {
+        transform: none;
+        filter: none;
+        background: transparent !important;
+        box-shadow: none;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .nav-arrows button,
+    .nav-arrows button:hover,
+    .nav-arrows button:active,
+    .nav-arrows button:focus {
+        transform: none;
+        filter: none;
+        background: rgba(0, 0, 0, 0.444) !important;
+        box-shadow: none;
+        transition: none;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+  
+    .details-btn:hover {
+        transform: none;
+        filter: none;
+    }
+}
+
+    header {
+        flex-wrap: wrap;
+        padding: 3px 6px;
+        gap: 6px;
+        box-sizing: border-box;
+        position: absolute;
+    }
+
+    .gif-container {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .camera {
+        width: 35px;
+        flex-shrink: 0;
+    }
+
+    header h1 {
+        margin-left: 0;
+        margin-bottom: 4px;
+        font-size: clamp(17px, 5vw, 21px);
+    }
+
+    .nav-arrows {
+        gap: 4px;
+        margin: 0;
+    }
+
+    .nav-arrows button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        font-family: Arial, Helvetica, sans-serif;
+        line-height: 1;
+        width: 27px;
+        height: 27px;
+        padding-bottom: 3px;
+    }
+
+    .navbar {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        margin: 0;
+        padding: 4px;
+        gap: 4px;
+        overflow-x: auto;
+        scrollbar-width: none;
+        box-sizing: border-box;
+        border-radius: 8px;
+    }
+
+    .navbar::-webkit-scrollbar {
+        display: none;
+    }
+
+    .navbar a {
+        flex-shrink: 0;
+        margin: 0;
+        padding: 7px 8px;
+        font-size: 11px;
+        white-space: nowrap;
+    }
+    
+  #backBtn , #forwardBtn{
+     font-size: 0;
+    color: transparent;
+    position: relative;
+    
+  }
+   
+
+  #backBtn::after {
+    content: "‹";
+  }
+
+  #forwardBtn::after {
+     content: "›";
+
+  }
+
+  #backBtn::after,
+  #forwardBtn::after {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 16px;
+  }
+  main {
+    width: 94%;
+    padding: 85px 10px 20px;
+  }
+
+  .actorcard {
+    margin-left: 0;
+  }
+
+  .actor-hero {
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    margin-top: 15px;
+    padding: 22px;
+    border-width: 2px;
+  }
+
+  #actorImage {
+    width: 145px;
+    height: 220px;
+  }
+
+  .actor-info {
+    width: 100%;
+    text-align: center;
+  }
+
+  .actor-info h1 {
+    font-size: 26px;
+    margin-bottom: 12px;
+  }
+
+  #known {
+    font-size: 16px;
+  }
+
+  #actorknown {
+    font-size: 14px;
+  }
+
+  #actorBiography {
+    font-size: 11px;
+    line-height: 1.6;
+    margin-bottom: 13px;
+    text-align: left;
+  }
+
+  .actor-info p:not(#actorBiography) {
+    font-size: 11px;
+    margin-top: 6px;
+  }
+
+  .actor-info strong {
+    font-size: 12px;
+  }
+
+  .filmography {
+    margin: 30px 0 0;
+  }
+
+  .filmography h2 {
+    font-size: 17px;
+    margin-bottom: 12px;
+    margin-left: 5px;
+    padding-left: 10px;
+  }
+
+  .movies-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .movie-card {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2 / 3;
+    margin-top: 7px;
+    border-radius: 9px;
+  }
+
+  .favorite-btn {
+    width: 27px;
+    height: 27px;
+    top: 6px;
+    right: 6px;
+    font-size: 13px;
+  }
+
+  .movie-info {
+    left: 6px;
+    right: 6px;
+    bottom: 7px;
+  }
+
+  .movie-meta {
+    gap: 3px;
+    margin-bottom: 5px;
+  }
+
+  .movie-name h3 {
+    font-size: 12px;
+    letter-spacing: 0;
+  }
+
+  .movie-name span {
+    font-size: 8px;
+  }
+
+  .type {
+    font-size: 6px;
+    padding: 3px;
+  }
+
+  .actor-character {
+    font-size: 8px;
+    margin-bottom: 6px;
+  }
+
+  .details-btn {
+    height: 29px;
+    font-size: 9px;
+    gap: 3px;
+  }
+
+  .details-btn span {
+    font-size: 12px;
+  }
+
+    
+}
+@media (min-width:341px) and (max-width:384px){
+   * {
+    -webkit-tap-highlight-color: transparent;
+}
+
+
+@media (hover: none) {
+
+  
+    .movie-card:hover {
+        transform: none;
+        box-shadow: none;
+    }
+
+    .movie-card:hover .movie-poster {
+        transform: none;
+    }
+
+
+    .favorite-btn,
+    .favorite-btn:hover,
+    .favorite-btn:active {
+        transform: none;
+        box-shadow: none;
+        filter: none;
+        transition: none;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .favorite-btn:not(.active),
+    .favorite-btn:not(.active):hover,
+    .favorite-btn:not(.active):active {
+        background: rgba(0, 0, 0, 0.45);
+        border-color: rgba(255, 255, 255, 0.25);
+        color: white;
+    }
+
+    .favorite-btn.active,
+    .favorite-btn.active:hover,
+    .favorite-btn.active:active {
+        background: #ff1638;
+        border-color: #ff1638;
+        color: white;
+    }
+
+    .navbar a,
+    .navbar a:hover,
+    .navbar a:active,
+    .navbar a:focus {
+        transform: none;
+        filter: none;
+        background: transparent !important;
+        box-shadow: none;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .nav-arrows button,
+    .nav-arrows button:hover,
+    .nav-arrows button:active,
+    .nav-arrows button:focus {
+        transform: none;
+        filter: none;
+        background: rgba(0, 0, 0, 0.444) !important;
+        box-shadow: none;
+        transition: none;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+  
+    .details-btn:hover {
+        transform: none;
+        filter: none;
+    }
+
+}
+
+    header {
+    flex-wrap: wrap;
+    padding: 3px 9px;
+    gap: 9px;
+    box-sizing: border-box;
+    position: absolute;
+  }
+
+  .gif-container {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .camera {
+    width: 38px;
+    flex-shrink: 0;
+  }
+
+  header h1 {
+    margin-left: 0px;
+    margin-bottom: 6px;
+    font-size: clamp(12px, 5.2vw, 25px);
+  }
+
+  .nav-arrows {
+    gap: 2px;
+    margin: 0;
+  }
+
+  .nav-arrows button {
+    width: 25px;
+    height: 25px;
+  }
+
+  .navbar {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 2px;
+    gap: 2.5px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    box-sizing: border-box;
+    border-radius: 9px;
+  }
+
+  .navbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .navbar a {
+    flex-shrink: 0;
+    margin: 0;
+    padding: 7px 11.5px;
+    font-size: 11.5px;
+    white-space: nowrap;
+  }
+  
+  #backBtn , #forwardBtn{
+     font-size: 0;
+    color: transparent;
+    position: relative;
+    
+  }
+   
+
+  #backBtn::after {
+    content: "‹";
+  }
+
+  #forwardBtn::after {
+     content: "›";
+
+  }
+
+  #backBtn::after,
+  #forwardBtn::after {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 16px;
+  }
+  main {
+    width: 93%;
+    padding: 90px 12px 25px;
+  }
+
+  .actorcard {
+    margin-left: 0;
+  }
+
+  .actor-hero {
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    margin-top: 18px;
+    padding: 25px;
+    border-width: 2px;
+  }
+
+  #actorImage {
+    width: 160px;
+    height: 240px;
+  }
+
+  .actor-info {
+    width: 100%;
+    text-align: center;
+  }
+
+  .actor-info h1 {
+    font-size: 30px;
+    margin-bottom: 13px;
+  }
+
+  #known {
+    font-size: 18px;
+  }
+
+  #actorknown {
+    font-size: 15px;
+  }
+
+  #actorBiography {
+    font-size: 13px;
+    line-height: 1.65;
+    margin-bottom: 15px;
+    text-align: left;
+  }
+
+  .actor-info p:not(#actorBiography) {
+    font-size: 12px;
+    margin-top: 7px;
+  }
+
+  .actor-info strong {
+    font-size: 15px;
+  }
+
+  .filmography {
+    margin: 35px 0 0;
+  }
+
+  .filmography h2 {
+    font-size: 20px;
+    margin-bottom: 15px;
+    margin-left: 5px;
+    padding-left: 11px;
+  }
+
+  .movies-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .movie-card {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2 / 3;
+    margin-top: 8px;
+    border-radius: 11px;
+  }
+
+  .favorite-btn {
+    width: 30px;
+    height: 30px;
+    top: 7px;
+    right: 7px;
+    font-size: 12px;
+  }
+
+  .movie-info {
+    left: 7px;
+    right: 7px;
+    bottom: 8px;
+  }
+
+  .movie-meta {
+    gap: 4px;
+    margin-bottom: 6px;
+  }
+
+  .movie-name h3 {
+    font-size: 14px;
+    letter-spacing: 0;
+  }
+
+  .movie-name span {
+    font-size: 9px;
+  }
+
+  .type {
+    font-size: 7px;
+    padding: 3px 4px;
+  }
+
+  .actor-character {
+    font-size: 9px;
+    margin-bottom: 7px;
+  }
+
+  .details-btn {
+    height: 32px;
+    font-size: 10px;
+    gap: 4px;
+  }
+
+  .details-btn span {
+    font-size: 14px;
+  }
+
+}
+@media (min-width: 384px) and (max-width: 600px){
+  
+  * {
+    -webkit-tap-highlight-color: transparent;
+}
+
+
+@media (hover: none) {
+
+  
+    .movie-card:hover {
+        transform: none;
+        box-shadow: none;
+    }
+
+    .movie-card:hover .movie-poster {
+        transform: none;
+    }
+
+
+    .favorite-btn,
+    .favorite-btn:hover,
+    .favorite-btn:active {
+        transform: none;
+        box-shadow: none;
+        filter: none;
+        transition: none;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .favorite-btn:not(.active),
+    .favorite-btn:not(.active):hover,
+    .favorite-btn:not(.active):active {
+        background: rgba(0, 0, 0, 0.45);
+        border-color: rgba(255, 255, 255, 0.25);
+        color: white;
+    }
+
+    .favorite-btn.active,
+    .favorite-btn.active:hover,
+    .favorite-btn.active:active {
+        background: #ff1638;
+        border-color: #ff1638;
+        color: white;
+    }
+
+    .navbar a,
+    .navbar a:hover,
+    .navbar a:active,
+    .navbar a:focus {
+        transform: none;
+        filter: none;
+        background: transparent !important;
+        box-shadow: none;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .nav-arrows button,
+    .nav-arrows button:hover,
+    .nav-arrows button:active,
+    .nav-arrows button:focus {
+        transform: none;
+        filter: none;
+        background: rgba(0, 0, 0, 0.444) !important;
+        box-shadow: none;
+        transition: none;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+  
+    .details-btn:hover {
+        transform: none;
+        filter: none;
+    }
+}
+header {
+  flex-wrap: wrap;
+  padding: 3px 9px;
+  gap: 9px;
+  box-sizing: border-box;
+}
+.gif-container {
+  flex: 1;
+  min-width: 0;
+}
+.camera {
+  width: 40px;
+  flex-shrink: 0;
+  margin-top: 5px;
+
+}
+header h1 {
+  margin-left: -5px;
+  margin-bottom: 5px;
+
+}
+header span{
+  font-size: 20px;
+  
+}
+
+.nav-arrows {
+  gap: 6px;
+  margin: 0;
+}
+.nav-arrows button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  font-size: 20px;
+  padding-bottom: 7px;
+  line-height: 1;
+}
+.nav-arrows {
+  gap: 6px;
+  margin: 0;
+}
+
+  
+.navbar {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 5px;
+  gap: 5.8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  box-sizing: border-box;
+  border-radius: 9px;
+}
+.navbar::-webkit-scrollbar {
+  display: none;
+} 
+.navbar a {
+  flex-shrink: 0;
+  margin: 0;
+  padding: 8px 10px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+#backBtn::after {
+    content: "⇦";
+  }
+
+  #forwardBtn::after {
+    content: "⇨";
+  }
+
+  #backBtn::after, #forwardBtn::after {
+    font-size: 20px;
+    color: white;
+    position: absolute;
+    inset: 0;
+    display: flex;
+    margin-bottom: 5px;
+    align-items: center;
+    justify-content: center;
+  }
+main {
+    width: 93%;
+    padding: 105px 13px 30px;
+  }
+
+  .actorcard {
+    margin-left: 0;
+  }
+
+  .actor-hero {
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+    margin-top: 20px;
+    padding: 20px;
+    border-width: 2px;
+  }
+
+  #actorImage {
+    width: 190px;
+    height: 275px;
+  }
+
+  .actor-info {
+    width: 100%;
+    text-align: center;
+  }
+
+  .actor-info h1 {
+    font-size: clamp(30px, 8vw, 38px);
+    margin-bottom: 15px;
+  }
+
+  #known {
+    font-size: 20px;
+  }
+
+  #actorknown {
+    font-size: 17px;
+  }
+
+  #actorBiography {
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 18px;
+    text-align: left;
+  }
+
+  .actor-info p:not(#actorBiography) {
+    font-size: 13px;
+    margin-top: 8px;
+  }
+
+  .actor-info strong {
+    font-size: 16px;
+  }
+
+  .filmography {
+    margin: 40px 0 0;
+  }
+
+  .filmography h2 {
+    font-size: 20px;
+    margin-bottom: 18px;
+  }
+
+  .movies-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+  }
+
+  .movie-card {
+    
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2 / 3;
+    min-width: 0;
+    margin-top: 10px;
+  }
+
+  .movie-info {
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+  }
+
+  .movie-meta {
+    gap: 7px;
+    margin-bottom: 5px;
+  }
+
+  .movie-name h3 {
+    font-size: 14px;
+  }
+
+  .movie-name span {
+    font-size: 11px;
+  }
+
+  .movie-stats {
+    gap: 5px;
+  }
+
+  .actor-character {
+    font-size: 11px;
+    color: rgb(253, 223, 223);
+    margin-bottom: 10px;
+  }
+
+  .type {
+    font-size: 9px;
+    padding: 4px 6px;
+  }
+  
+  .favorite-btn {
+    top: 11px;
+    right: 11px;
+    width: 34px;
+    height: 34px;
+    font-size: 14px;
+  }
+
+
+  .details-btn {
+    height: 30px;
+    font-size: 11px;
+  }
+  
+}
+@media (min-width: 601px) and (max-width: 1024px) {
+  
+  * {
+    -webkit-tap-highlight-color: transparent;
+}
+
+
+@media (hover: none) {
+
+  
+    .movie-card:hover {
+        transform: none;
+        box-shadow: none;
+    }
+
+    .movie-card:hover .movie-poster {
+        transform: none;
+    }
+
+
+    .favorite-btn,
+    .favorite-btn:hover,
+    .favorite-btn:active {
+        transform: none;
+        box-shadow: none;
+        filter: none;
+        transition: none;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .favorite-btn:not(.active),
+    .favorite-btn:not(.active):hover,
+    .favorite-btn:not(.active):active {
+        background: rgba(0, 0, 0, 0.45);
+        border-color: rgba(255, 255, 255, 0.25);
+        color: white;
+    }
+
+    .favorite-btn.active,
+    .favorite-btn.active:hover,
+    .favorite-btn.active:active {
+        background: #ff1638;
+        border-color: #ff1638;
+        color: white;
+    }
+
+    .navbar a,
+    .navbar a:hover,
+    .navbar a:active,
+    .navbar a:focus {
+        transform: none;
+        filter: none;
+        background: transparent !important;
+        box-shadow: none;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .nav-arrows button,
+    .nav-arrows button:hover,
+    .nav-arrows button:active,
+    .nav-arrows button:focus {
+        transform: none;
+        filter: none;
+        background: rgba(0, 0, 0, 0.444) !important;
+        box-shadow: none;
+        transition: none;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+  
+    .details-btn:hover {
+        transform: none;
+        filter: none;
+    }
+}
+  header {
+    gap: 5px;
+    padding: 0 5px;
+    box-sizing: border-box;
+  }
+
+  .camera {
+    width: 60px;
+  }
+
+  header h1 {
+    margin-left: 8px;
+    font-size: clamp(22px, 3.5vw, 45px);
+  }
+
+  .navbar {
+    gap: 8px;
+    margin-right: 5px;
+    padding: 8px;
+  }
+
+  .navbar a {
+    padding: 6px;
+    font-size: clamp(11px, 1.5vw, 14px);
+    white-space: nowrap;
+  }
+
+  .nav-arrows {
+    gap: 6px;
+    margin: 0 4px;
+  }
+
+  .nav-arrows button {
+    width: 32px;
+    height: 32px;
+  }
+    main {
+    width: 95%;
+    max-width: 100%;
+    padding: 90px 15px 40px;
+  }
+
+  .actorcard {
+    margin-left: 0;
+  }
+
+  .actor-hero {
+    display: flex;
+    gap: 30px;
+    margin-top: 25px;
+    padding: 25px;
+    
+    background: rgba(10, 10, 10, 0.82);
+    border: 2px solid rgba(255, 0, 0, 0.25);
+    border-radius: 18px;
+  }
+
+  #actorImage {
+    width: 220px;
+    height: 330px;
+    flex-shrink: 0;
+    margin-top: 20px;
+    object-fit: cover;
+    border-radius: 12px;
+  }
+
+  .actor-info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .actor-info h1 {
+    font-size: clamp(32px, 4vw, 48px);
+    margin-bottom: 18px;
+    overflow-wrap: anywhere;
+  }
+
+  #known {
+    font-size: 21px;
+  }
+
+  #actorknown {
+    font-size: 18px;
+  }
+
+  #actorBiography {
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+  }
+
+  .actor-info p:not(#actorBiography) {
+    font-size: 15px;
+    margin-top: 8px;
+  }
+
+  .actor-info strong {
+    font-size: 17px;
+  }
+
+  .filmography {
+    margin: 55px 0 0;
+  }
+
+  .filmography h2 {
+    font-size: 29px;
+    margin-left: 5px;
+    margin-bottom: 20px;
+    padding-left: 13px;
+  }
+
+  .movies-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    justify-content: center;
+  }
+
+  .movie-card {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2 / 3;
+    margin-top: 12px;
+    border-radius: 13px;
+  }
+
+  .movie-poster {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .favorite-btn {
+    top: 10px;
+    right: 10px;
+    width: 36px;
+    height: 36px;
+    font-size: 20px;
+  }
+
+  .movie-info {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+  }
+
+  .movie-meta {
+    gap: 7px;
+    margin-bottom: 8px;
+  }
+
+  .movie-name h3 {
+    font-size: 19px;
+  }
+
+  .movie-name span {
+    font-size: 11px;
+  }
+
+  .type {
+    font-size: 9px;
+    padding: 4px 6px;
+  }
+
+  .actor-character {
+    font-size: 11px;
+    margin-bottom: 10px;
+    color: rgb(253, 223, 223);
+  }
+
+  .details-btn {
+    height: 38px;
+    font-size: 12px;
+  }
+
+  .details-btn span {
+    font-size: 16px;
+  }
+
+}

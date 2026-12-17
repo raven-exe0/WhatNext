@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+        <meta charset="UTF-8" name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    
+    <link rel="stylesheet" href="movies.css" />
+    <title>movies</title>
+  </head>
+  <body>
+    <header>
+      <h1>
+        <span class="gif-container">
+          <img src="assets/camera.gif" class="camera" />
+        </span>
+        <span style="margin-top: 19px">WhatNext</span>
+      </h1>
+
+      <nav class="navbar">
+        <div class="nav-arrows">
+          <button id="backBtn">⇦</button>
+          <button id="forwardBtn">⇨</button>
+        </div>
+        <a href="index.html">Home</a>
+        <a href="movies.html" class="active">Movies</a>
+        <a href="shows.html">TV shows</a>
+        <a href="categories.html">Categories</a>
+        <a href="favorites.html">Favorites</a>
+        <a href="about.html">About us</a>
+      </nav>
+    </header>
+    <div class="Movies">
+      <main class="movies-page">
+        <section class="movie-section">
+          <div class="section-header">
+            <div>
+              <h2>
+                <img src="assets/crown.png" /> Trending Now
+              </h2>
+              <p>The most watched right now</p>
+            </div>
+
+            <button class="see-allone">See All →</button>
+          </div>
+
+          <div class="carousel">
+            <button class="arrow left">‹</button>
+
+            <div class="movies-row" id="trendingMovies">
+            </div>
+
+            <button class="arrow right">›</button>
+          </div>
+        </section>
+
+        <section class="movie-section">
+          <div class="section-header">
+            <div>
+              <h2>
+                <img src="assets/pointed-star.png" /> New
+                Releases
+              </h2>
+              <p>Fresh stories, just arrived</p>
+            </div>
+
+            <button class="see-alltwo">See All →</button>
+          </div>
+
+          <div class="carousel">
+            <button class="arrow left">‹</button>
+
+            <div class="movies-row" id="newMovies"></div>
+
+            <button class="arrow right">›</button>
+          </div>
+        </section>
+
+        <section class="movie-section">
+          <div class="section-header">
+            <div>
+              <h2>
+                <img
+                  src="assets/fire-flame.png "
+                  style="margin-right:5px"
+                />Popular This Week
+              </h2>
+              <p>Everyone's watching</p>
+            </div>
+
+            <button class="see-allthree">See All →</button>
+          </div>
+
+          <div class="carousel">
+            <button class="arrow left">‹</button>
+
+            <div class="movies-row" id="popularMovies"></div>
+
+            <button class="arrow right">›</button>
+          </div>
+        </section>
+
+        <section class="movie-section">
+          <div class="section-header">
+            <div>
+              <h2>
+                <img
+                  src="assets/film.png "
+                  style=" margin-right: 5px"
+                />All Movies
+              </h2>
+              <p>Enjoy the discovery</p>
+            </div>
+
+            <button class="see-allfour">See All →</button>
+          </div>
+
+          <div class="carousel">
+            <button class="arrow left">‹</button>
+
+            <div class="movies-row" id="allMovies"></div>
+
+            <button class="arrow right">›</button>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script type="module" src="movies.js"></script>
+  </body>
+</html>

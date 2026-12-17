@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+        <meta charset="UTF-8" name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+    <link rel="stylesheet" href="search.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <title>WhatNext</title>
+  </head>
+
+  <body>
+    <!-- =========================
+         TRAILER BACKGROUND
+    ========================= -->
+
+    <div class="trailer-bg">
+      <img id="backdrop" src="" />
+      <div id="trailerVideo"></div>
+    </div>
+
+    <!-- =========================
+         HEADER / NAVBAR
+    ========================= -->
+
+    <header>
+      <h1>
+        <span class="gif-container">
+          <img src="assets/camera.gif" class="camera" />
+        </span>
+
+        <span style="margin-top: 19px"> WhatNext </span>
+      </h1>
+
+      <div class="menu-container">
+        <button id="menuToggle" class="menu-btn">☰</button>
+
+        <nav class="navbar" id="navbar">
+        <div class="nav-arrows">
+          <button id="backBtn">⇦</button>
+          <button id="forwardBtn">⇨</button>
+        </div>
+        <a href="index.html">Home</a>
+        <a href="movies.html">Movies</a>
+        <a href="shows.html">TV shows</a>
+        <a href="categories.html">Categories</a>
+        <a href="favorites.html">Favorites</a>
+        <a href="about.html">About us</a>
+        </nav>
+</div>
+    </header>
+
+    <div class="search-results" style="padding-bottom: 0;">
+  
+
+      <div id="pageLoader">
+        <div class="loader-spinner"></div>
+
+        <p>Loading...</p>
+      </div>
+
+      <div class="search-header">
+        <h1 id="movieTitle"></h1>
+
+        <div class="watch-container">
+          <button class="watchbtn">Where to watch ▶</button><br>
+          <button class="favbtn">+ Add to favorites</button>
+
+          <div class="watch-dropdown">
+            <div class="provider"></div>
+          </div>
+        </div>
+        
+      </div>
+     
+
+      <div class="movie-content">
+
+        <div class="movie-meta">
+          <span class="movie-rating">
+            ★
+
+            <span id="movieRating"></span>
+          </span>
+          <span class="meta-separator"> • </span>
+
+          <span id="movieRelease"></span>
+        </div>
+
+        <span id="movieGenres"></span>
+        <p id="scroll">⌵</p>
+
+        <p class="movie-description" id="movieDescription"></p>
+         
+        <div class="movie-details">
+          <div class="detail">
+            <span class="detail-label"> Director </span>
+
+            <span class="detail-value" id="movieDirector"> </span>
+          </div>
+
+          <div class="detail" id='country'>
+            <span class="detail-label"> Country </span>
+
+            <span class="detail-value" id="movieCountry"> </span>
+          </div>
+
+          <div class="detail" id="language">
+            <span class="detail-label" > Language </span>
+
+            <span class="detail-value" id="movieLanguage"> </span>
+          </div>
+
+          <div class="detail">
+            <span class="detail-label"> Release Date </span>
+
+            <span class="detail-value" id="movieReleaseFull"> </span>
+          </div>
+        </div>
+
+        <section class="movie-overview">
+          <h2>Overview</h2>
+
+          <p id="movieOverview"></p>
+        </section>
+
+        <section class="cast-section">
+          <div class="section-header">
+            <h2>Cast</h2>
+          </div>
+
+          <div class="cast-row" id="castRow"></div>
+        </section>
+
+        <section class="gallery-section">
+          <div class="section-header">
+            <h2>Gallery</h2>
+          </div>
+
+          <div class="gallery-row" id="galleryRow"></div>
+        </section>
+
+
+        <div class="image-viewer" id="imageViewer">
+          <button class="next" id="next">▶</button>
+
+          <button class="previous" id="previous">◀</button>
+
+          <img id="viewerImage" src="" alt="" />
+        </div>
+      </div>
+
+      <div class="poster-wrapper">
+        <img id="movieposter" src="" />
+
+        <h2 id="movieposterh"></h2>
+      </div>
+    </div>
+
+
+    <script src="https://www.youtube.com/iframe_api"></script>
+
+    <script type="module" src="search.js"></script>
+  </body>
+</html>
