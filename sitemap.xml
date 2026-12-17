@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://whatnext-virid.vercel.app/</loc></url>
+  <url><loc>https://whatnext-virid.vercel.app/about.html</loc></url>
+  <url><loc>https://whatnext-virid.vercel.app/movies.html</loc></url>
+  <url><loc>https://whatnext-virid.vercel.app/shows.html</loc></url>
+  <url><loc>https://whatnext-virid.vercel.app/categories.html</loc></url>
+  <url><loc>https://whatnext-virid.vercel.app/moviesAll/allmovies.html</loc></url>
+  <url><loc>https://whatnext-virid.vercel.app/moviesAll/newAll.html</loc></url>
+  <url><loc>https://whatnext-virid.vercel.app/moviesAll/popularAll.html</loc></url>
+  <url><loc>https://whatnext-virid.vercel.app/moviesAll/trendingAll.html</loc></url>
+  <url><loc>https://whatnext-virid.vercel.app/showsAll/allshows.html</loc></url>
+  <url><loc>https://whatnext-virid.vercel.app/showsAll/newAll.html</loc></url>
+  <url><loc>https://whatnext-virid.vercel.app/showsAll/popularAll.html</loc></url>
+  <url><loc>https://whatnext-virid.vercel.app/showsAll/trendingAll.html</loc></url>
+</urlset>
